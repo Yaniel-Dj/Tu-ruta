@@ -55,6 +55,93 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 body.viewer-active{overflow:hidden}
 @media(max-width:600px){.photo-viewer{padding:72px 12px 50px}.photo-viewer img{max-width:96vw;max-height:72vh}.photo-viewer button{width:43px;height:43px}.photo-viewer .viewer-prev{left:8px}.photo-viewer .viewer-next{right:8px}.photo-viewer-caption{top:24px;left:60px;right:60px;font-size:.9rem}}
 
+
+/* Identidad visual inspirada en la bandera cubana: azul, blanco y rojo.
+   Se conserva el efecto Liquid Glass y los reflejos translúcidos. */
+:root{
+ --gold:#4d8dff;
+ --gold2:#f7f9ff;
+ --bg:#071426;
+ --panel:rgba(17,48,91,.30);
+ --line:rgba(190,213,255,.20);
+ --muted:#bdc9dc;
+ --cuba-blue:#0754b8;
+ --cuba-deep:#06275b;
+ --cuba-red:#d71938;
+ --cuba-white:#f7f9ff;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 4%,rgba(14,86,190,.30),transparent 37%),
+  radial-gradient(ellipse at 92% 34%,rgba(215,25,56,.14),transparent 32%),
+  linear-gradient(145deg,#061326 0%,#0a1d38 52%,#071426 100%);
+}
+.top{
+ background:linear-gradient(90deg,#063b91 0%,#0b58bd 24%,#f7f9ff 50%,#d71938 76%,#8f1028 100%);
+ color:#071426;
+ text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+header{
+ background:rgba(4,19,43,.78);
+ border-bottom:1px solid rgba(174,204,255,.22);
+ box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.brand{color:#fff}
+.brand small{color:#c5d6f3}
+nav a:hover{color:#75adff}
+.btn{
+ background:linear-gradient(135deg,#f9fbff 0%,#dce9ff 42%,#75aaff 100%);
+ color:#08234d;
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:0 8px 26px rgba(0,35,95,.35),inset 0 1px rgba(255,255,255,.8);
+}
+.btn.whatsapp{background:linear-gradient(135deg,#35e47c,#159b51);color:#062411}
+.hero{
+ background:
+  linear-gradient(90deg,rgba(3,15,36,.91),rgba(4,27,63,.60)),
+  url('https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png') center 55%/cover;
+}
+.eyebrow{color:#8dbaff}
+.section-head h2,.contact h2{color:#f7f9ff;text-shadow:0 2px 20px rgba(33,112,230,.22)}
+.section-head h2::after{
+ content:"";
+ display:block;
+ width:74px;
+ height:3px;
+ margin:12px auto 0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#0754b8 0 42%,#fff 42% 58%,#d71938 58% 100%);
+}
+.glass{
+ background:linear-gradient(145deg,rgba(35,83,148,.28),rgba(255,255,255,.055));
+ border:1px solid rgba(191,216,255,.22);
+ backdrop-filter:blur(20px) saturate(155%);
+ -webkit-backdrop-filter:blur(20px) saturate(155%);
+ box-shadow:0 16px 42px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.16);
+}
+.vehicle-shot{
+ border-color:rgba(150,192,255,.30);
+ box-shadow:0 14px 38px rgba(0,13,40,.40),inset 0 1px rgba(255,255,255,.12);
+}
+.vehicle-shot span{border-color:rgba(255,255,255,.28);background:rgba(4,28,68,.78)}
+.route h3{color:#fff}
+.price{color:#9bc2ff;text-shadow:0 2px 16px rgba(26,105,230,.22)}
+.feature b{color:#dce9ff}
+.contact{border-color:rgba(255,255,255,.26)}
+footer{border-top:1px solid rgba(190,213,255,.20);background:rgba(3,14,32,.55)}
+footer strong{color:#fff}
+.float{box-shadow:0 8px 26px rgba(37,211,102,.35)}
+.photo-viewer{
+ background:rgba(2,12,29,.96);
+}
+.photo-viewer button{
+ border-color:rgba(185,212,255,.35);
+ background:rgba(12,55,115,.58);
+}
+.photo-viewer button:hover{background:rgba(20,83,166,.82)}
+.note a{color:#a9cbff!important}
+::selection{background:rgba(215,25,56,.45);color:#fff}
+
 </style>
 </head>
 <body>
