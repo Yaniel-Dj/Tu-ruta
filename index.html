@@ -303,6 +303,26 @@ footer strong{color:#f4f7ff}
 .time-period-btn.is-active{background:linear-gradient(135deg,#ffe3a1,#c28b37);border-color:rgba(255,227,161,.8);color:#1c160b;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .time-period-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 
+
+/* Acceso administrativo Tu Ruta · botón azul con auto */
+.route-admin-open{position:fixed;right:25px;bottom:190px;z-index:998;width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:linear-gradient(145deg,#65b8ff,#1267d8);color:#fff;font-size:29px;cursor:pointer;box-shadow:0 8px 28px rgba(20,112,230,.48),inset 0 1px 0 rgba(255,255,255,.55);backdrop-filter:blur(18px);transition:transform .2s,filter .2s}
+.route-admin-open:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.1)}
+.route-admin-modal{display:none;position:fixed;inset:0;z-index:1200;padding:18px;background:rgba(1,7,18,.78);backdrop-filter:blur(18px);align-items:center;justify-content:center}
+.route-admin-modal.open{display:flex}
+.route-admin-box{width:min(520px,100%);max-height:min(85vh,760px);overflow:auto;padding:24px;border:1px solid rgba(155,202,255,.4);border-radius:24px;background:linear-gradient(145deg,rgba(23,48,82,.97),rgba(5,17,36,.98));box-shadow:0 25px 90px rgba(0,0,0,.6);color:#f5f8ff;position:relative}
+.route-admin-box h2{margin:0 36px 8px 0}.route-admin-box p{color:#bdcbe0;font-size:13px;line-height:1.5}
+.route-admin-close{position:absolute;right:15px;top:10px;border:0;background:none;color:#dbeaff;font-size:28px;cursor:pointer}
+.route-admin-box label{display:block;margin:12px 0 6px;font-size:12px;font-weight:800;color:#dceaff}
+.route-admin-box input{width:100%;padding:11px 12px;border:1px solid rgba(190,220,255,.25);border-radius:11px;background:rgba(0,8,22,.6);color:#fff;font:inherit}
+.route-admin-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.route-admin-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.route-admin-actions button{flex:1;min-width:145px;padding:12px;border:0;border-radius:12px;font:inherit;font-weight:900;cursor:pointer}
+.route-admin-login,.route-admin-publish{background:linear-gradient(135deg,#a9d8ff,#3c91f0);color:#061b35}
+.route-admin-secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)!important;color:#eaf3ff}
+.route-admin-error{min-height:18px;color:#ffaaaa!important;margin:7px 0 0!important}
+.route-admin-hint{font-size:11px!important;color:#9eb7d6!important}
+@media(max-width:600px){.route-admin-open{right:20px;bottom:170px;width:58px;height:58px}.route-admin-fields{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -408,6 +428,36 @@ footer strong{color:#f4f7ff}
   </div>
  </div>
 </section>
+
+<!-- Acceso de administrador: botón azul con auto -->
+<button class="route-admin-open" id="routeAdminOpen" type="button" aria-label="Acceso administrador" title="Administrador">🚘</button>
+<div class="route-admin-modal" id="routeAdminModal" aria-hidden="true">
+ <form class="route-admin-box" id="routeAdminForm">
+  <button class="route-admin-close" id="routeAdminClose" type="button" aria-label="Cerrar">×</button>
+  <h2>Panel de precios · Tu Ruta</h2>
+  <p>Entra para modificar las tarifas publicadas.</p>
+  <div id="routeAdminLoginFields">
+   <label for="routeAdminUser">Usuario</label><input id="routeAdminUser" autocomplete="username" required>
+   <label for="routeAdminPass">Contraseña</label><input id="routeAdminPass" type="password" autocomplete="current-password" required>
+  </div>
+  <p class="route-admin-error" id="routeAdminError" role="alert"></p>
+  <div class="route-admin-fields" id="routeAdminPriceFields" hidden>
+   <label>Bayamo → Santiago (USD)<input data-price-key="santiago" inputmode="decimal"></label>
+   <label>Bayamo → Holguín (USD)<input data-price-key="holguin" inputmode="decimal"></label>
+   <label>Bayamo → Guantánamo (USD)<input data-price-key="guantanamo" inputmode="decimal"></label>
+   <label>Bayamo → Manzanillo (USD)<input data-price-key="manzanillo"></label>
+   <label>Bayamo → Las Tunas (USD)<input data-price-key="lastunas"></label>
+   <label>Viajes dentro de Bayamo (USD)<input data-price-key="bayamo" inputmode="decimal"></label>
+  </div>
+  <p class="route-admin-hint" id="routeAdminHint">Escribe un importe o «Consultar». Al publicar, GitHub actualizará las tarifas para todos.</p>
+  <div class="route-admin-actions">
+   <button class="route-admin-login" id="routeAdminSubmit" type="submit">Entrar</button>
+   <button class="route-admin-publish" id="routeAdminPublish" type="button" hidden>Publicar precios</button>
+   <button class="route-admin-secondary" id="routeAdminLogout" type="button" hidden>Salir</button>
+  </div>
+ </form>
+</div>
+
 </main>
 <footer><strong>🚙 Tu Ruta · Nissan Rogue S blanca 4x4</strong> · Salidas desde Bayamo · Oriente de Cuba<br><span>© <span id="year"></span> Tu Ruta. Todos los derechos reservados.</span></footer>
 <!-- BOTÓN FLOTANTE SMS, siguiendo el estilo de PizzaMax -->
@@ -430,6 +480,230 @@ footer strong{color:#f4f7ff}
 </div>
 
 <script>
+
+(function(){
+ const modal=document.getElementById('routeAdminModal');
+ const form=document.getElementById('routeAdminForm');
+ const user=document.getElementById('routeAdminUser');
+ const pass=document.getElementById('routeAdminPass');
+ const error=document.getElementById('routeAdminError');
+ const loginFields=document.getElementById('routeAdminLoginFields');
+ const priceFields=document.getElementById('routeAdminPriceFields');
+ const submit=document.getElementById('routeAdminSubmit');
+ const publish=document.getElementById('routeAdminPublish');
+ const logout=document.getElementById('routeAdminLogout');
+ const hint=document.getElementById('routeAdminHint');
+ const priceInputs=[...document.querySelectorAll('[data-price-key]')];
+ const keys=['santiago','holguin','guantanamo','manzanillo','lastunas','bayamo'];
+ let active=false;
+ let currentPrices={santiago:'65',holguin:'35',guantanamo:'95',manzanillo:'Consultar',lastunas:'Consultar',bayamo:'10'};
+ function clean(value){return String(value||'').trim()||'Consultar';}
+ function renderPrices(prices){
+  document.querySelectorAll('.route').forEach((card,index)=>{
+   const price=card.querySelector('.price');if(!price)return;
+   const key=keys[index];if(!key)return;
+   const value=clean(prices[key]);
+   const small=price.querySelector('small');
+   price.firstChild.textContent=value==='Consultar'?'Consultar':(value.startsWith('
+const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
+if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
+const tripForm=document.getElementById('tripRequest');
+tripForm.addEventListener('submit',function(e){
+ e.preventDefault();
+ const data=new FormData(this);
+ const formattedHour=String(data.get('hora')||'').trim();
+ if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
+ const lines=[
+  'Hola, quiero solicitar un viaje con Tu Ruta.',
+  'Destino: '+data.get('destino'),
+  'Fecha: '+data.get('fecha'),
+  'Hora: '+formattedHour,
+  'Pasajeros: '+data.get('pasajeros'),
+  data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
+  'Por favor, confírmame disponibilidad y precio. Gracias.'
+ ].filter(Boolean);
+ const message=encodeURIComponent(lines.join('\n'));
+ const channel=e.submitter ? e.submitter.value : 'whatsapp';
+ const destination=channel==='sms'
+  ? 'sms:+5358694855?body='+message
+  : 'https://wa.me/5358694855?text='+message;
+ window.location.href=destination;
+});
+(function(){
+ const shots=[...document.querySelectorAll('.vehicle-shot img')];
+ const viewer=document.getElementById('photoViewer');
+ const large=document.getElementById('photoViewerImage');
+ const caption=document.getElementById('photoViewerCaption');
+ const count=document.getElementById('photoViewerCount');
+ const close=document.getElementById('viewerClose');
+ let current=0,previousFocus=null;
+ function show(index){
+  current=(index+shots.length)%shots.length;
+  const img=shots[current];
+  large.src=img.currentSrc||img.src;
+  large.alt=img.alt;
+  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
+  count.textContent=(current+1)+' / '+shots.length;
+ }
+ function open(index){
+  previousFocus=document.activeElement;
+  show(index);
+  viewer.classList.add('is-open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.classList.add('viewer-active');
+  close.focus();
+ }
+ function dismiss(){
+  viewer.classList.remove('is-open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('viewer-active');
+  large.removeAttribute('src');
+  if(previousFocus) previousFocus.focus();
+ }
+ shots.forEach((img,index)=>{
+  img.closest('.vehicle-shot').setAttribute('tabindex','0');
+  img.closest('.vehicle-shot').setAttribute('role','button');
+  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
+  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
+  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
+  });
+ });
+ close.addEventListener('click',dismiss);
+ document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
+ document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
+ viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
+ document.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('is-open'))return;
+  if(e.key==='Escape')dismiss();
+  if(e.key==='ArrowLeft')show(current-1);
+  if(e.key==='ArrowRight')show(current+1);
+ });
+})();
+</script>
+</body>
+</html>)?value:'
+const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
+if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
+const tripForm=document.getElementById('tripRequest');
+tripForm.addEventListener('submit',function(e){
+ e.preventDefault();
+ const data=new FormData(this);
+ const formattedHour=String(data.get('hora')||'').trim();
+ if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
+ const lines=[
+  'Hola, quiero solicitar un viaje con Tu Ruta.',
+  'Destino: '+data.get('destino'),
+  'Fecha: '+data.get('fecha'),
+  'Hora: '+formattedHour,
+  'Pasajeros: '+data.get('pasajeros'),
+  data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
+  'Por favor, confírmame disponibilidad y precio. Gracias.'
+ ].filter(Boolean);
+ const message=encodeURIComponent(lines.join('\n'));
+ const channel=e.submitter ? e.submitter.value : 'whatsapp';
+ const destination=channel==='sms'
+  ? 'sms:+5358694855?body='+message
+  : 'https://wa.me/5358694855?text='+message;
+ window.location.href=destination;
+});
+(function(){
+ const shots=[...document.querySelectorAll('.vehicle-shot img')];
+ const viewer=document.getElementById('photoViewer');
+ const large=document.getElementById('photoViewerImage');
+ const caption=document.getElementById('photoViewerCaption');
+ const count=document.getElementById('photoViewerCount');
+ const close=document.getElementById('viewerClose');
+ let current=0,previousFocus=null;
+ function show(index){
+  current=(index+shots.length)%shots.length;
+  const img=shots[current];
+  large.src=img.currentSrc||img.src;
+  large.alt=img.alt;
+  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
+  count.textContent=(current+1)+' / '+shots.length;
+ }
+ function open(index){
+  previousFocus=document.activeElement;
+  show(index);
+  viewer.classList.add('is-open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.classList.add('viewer-active');
+  close.focus();
+ }
+ function dismiss(){
+  viewer.classList.remove('is-open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('viewer-active');
+  large.removeAttribute('src');
+  if(previousFocus) previousFocus.focus();
+ }
+ shots.forEach((img,index)=>{
+  img.closest('.vehicle-shot').setAttribute('tabindex','0');
+  img.closest('.vehicle-shot').setAttribute('role','button');
+  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
+  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
+  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
+  });
+ });
+ close.addEventListener('click',dismiss);
+ document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
+ document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
+ viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
+ document.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('is-open'))return;
+  if(e.key==='Escape')dismiss();
+  if(e.key==='ArrowLeft')show(current-1);
+  if(e.key==='ArrowRight')show(current+1);
+ });
+})();
+</script>
+</body>
+</html>+value);
+   if(small&&value==='Consultar')small.textContent='tarifa del viaje';
+   else if(small&&small.textContent.includes('ficticio'))small.textContent=key==='bayamo'?'USD · desde':'USD · tarifa publicada';
+  });
+ }
+ function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');if(active)showEditor();else user.focus();}
+ function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+ function showEditor(){
+  active=true;loginFields.hidden=true;priceFields.hidden=false;submit.hidden=true;publish.hidden=false;logout.hidden=false;
+  error.textContent='';priceInputs.forEach(input=>input.value=clean(currentPrices[input.dataset.priceKey]));
+ }
+ function reset(){active=false;loginFields.hidden=false;priceFields.hidden=true;submit.hidden=false;publish.hidden=true;logout.hidden=true;user.value='';pass.value='';error.textContent='';}
+ document.getElementById('routeAdminOpen').addEventListener('click',open);
+ document.getElementById('routeAdminClose').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(user.value.trim()==='yaniel'&&pass.value==='yaniel1230'){showEditor();pass.value='';}
+  else error.textContent='Usuario o contraseña incorrectos.';
+ });
+ logout.addEventListener('click',()=>{reset();close();});
+ async function loadSharedPrices(){
+  try{const response=await fetch('prices.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer prices.json');const data=await response.json();currentPrices={...currentPrices,...data};renderPrices(currentPrices);}
+  catch(e){console.warn('No se pudieron cargar las tarifas compartidas:',e);}
+ }
+ publish.addEventListener('click',()=>{
+  if(!active)return;
+  const values={};
+  for(const input of priceInputs){
+   const value=clean(input.value);
+   if(value!=='Consultar'&&!/^\$?\d{1,5}(?:[.,]\d{1,2})?$/.test(value)){error.textContent='Usa un importe numérico o la palabra «Consultar».';input.focus();return;}
+   values[input.dataset.priceKey]=value.replace(/^\$/,'');
+  }
+  const line='PRECIOS: '+keys.map(key=>key+'='+values[key]).join(';');
+  const body='Actualización de tarifas solicitada desde el panel administrativo de Tu Ruta.\n\n'+line;
+  const url='https://github.com/Yaniel-Dj/Tu-ruta/issues/new?title='+encodeURIComponent('[RUTA] Actualizar precios')+'&body='+encodeURIComponent(body);
+  window.open(url,'_blank','noopener');
+  hint.textContent='GitHub se abrió. Confirma la publicación con tu cuenta Yaniel-Dj. Cuando Actions termine, recarga Tu Ruta.';
+  error.textContent='';
+ });
+ loadSharedPrices();
+})();
+
 document.getElementById('year').textContent=new Date().getFullYear();
 const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
 if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
