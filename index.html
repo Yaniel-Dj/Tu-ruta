@@ -19,7 +19,7 @@ nav{display:flex;gap:22px;align-items:center;color:#d9dee7;font-size:.92rem}nav 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:999px;background:linear-gradient(135deg,#ffe3a1,#c28b37);color:#1c160b;font-weight:900;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.45);transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .btn.whatsapp{background:linear-gradient(135deg,#35e47c,#159b51);color:#062411}
-.hero{min-height:510px;display:grid;place-items:center;text-align:center;padding:85px 20px;background:linear-gradient(90deg,rgba(5,9,14,.88),rgba(5,9,14,.48)),url('https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png') center 55%/cover}
+.hero{min-height:510px;display:grid;place-items:center;text-align:center;padding:85px 20px;background:linear-gradient(90deg,rgba(5,9,14,.88),rgba(5,9,14,.48)),url('https://wieck-nissanao-production.s3.amazonaws.com/photos/128fc4e6fdf217287e6764c07dd58c23b3ab46af/thumbnail-720x404.jpg') center 55%/cover}
 .hero-inner{max-width:850px}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
 h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1.02;margin:15px 0 18px;font-weight:950;letter-spacing:-2px}
 .hero p{max-width:650px;margin:0 auto;color:#e1e5ec;font-size:clamp(1rem,2vw,1.2rem)}
@@ -27,7 +27,7 @@ h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1.02;margin:15px 0 18px;font-w
 section{padding:65px 20px}.wrap{max-width:1120px;margin:auto}
 .section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold2);margin-bottom:8px}.section-head p{color:var(--muted)}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid var(--line);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
-.gallery{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:18px;align-items:stretch}.vehicle-main{min-height:320px}.vehicle-main img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}.vehicle-extra-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.vehicle-extra-photos img{width:100%;height:115px;object-fit:cover;border-radius:13px;border:1px solid var(--line)}.vehicle-info{padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;justify-content:center}.vehicle-info h3{font-size:clamp(1.5rem,3vw,2rem);color:var(--gold2);margin:8px 0}.vehicle-info p{color:var(--muted);margin:8px 0 16px}.vehicle-points{display:grid;gap:10px;margin-top:10px}.vehicle-points div{padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vehicle-shot{position:relative;min-height:230px;overflow:hidden;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 38px rgba(0,0,0,.28)}.vehicle-shot img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block;transition:transform .45s}.vehicle-shot:hover img{transform:scale(1.045)}.vehicle-shot span{position:absolute;left:13px;bottom:13px;padding:8px 14px;border-radius:30px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);font-size:.88rem;font-weight:850;color:#fff;border:1px solid rgba(255,255,255,.18)}
 .car-photo{height:220px;position:relative}.car-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.car-photo:hover img{transform:scale(1.06)}.car-photo span{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:30px;background:rgba(0,0,0,.65);backdrop-filter:blur(10px);font-size:.8rem;font-weight:800}
 .routes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .route{padding:25px;position:relative}.route-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.route h3{font-size:1.3rem;color:#fff}.route-icon{font-size:1.8rem}.route p{color:var(--muted);margin:10px 0 18px}.price{font-size:2.2rem;font-weight:950;color:var(--gold2)}.price small{font-size:.85rem;color:var(--muted);font-weight:600}.route .btn{width:100%;margin-top:16px}
@@ -36,8 +36,8 @@ section{padding:65px 20px}.wrap{max-width:1120px;margin:auto}
 .contact{text-align:center;padding:40px 24px}.contact h2{color:var(--gold2);font-size:2rem}.contact p{color:var(--muted);margin:10px 0 22px}.phone{font-size:1.5rem;font-weight:900;margin:12px 0 20px}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#8993a2;background:rgba(0,0,0,.2)}footer strong{color:var(--gold2)}
 .float{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:white;font-size:1.7rem;box-shadow:0 8px 26px rgba(37,211,102,.35);border:1px solid rgba(255,255,255,.3)}
-@media(max-width:800px){.gallery{grid-template-columns:1fr}.vehicle-main,.vehicle-main img{min-height:250px}.routes{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
-@media(max-width:560px){header{padding:12px 16px}nav{display:none}.hero{min-height:440px;padding:65px 18px}.car-photo{height:165px}.car-photo span{font-size:.7rem;left:8px;bottom:8px}.brand{font-size:1.25rem}section{padding:52px 16px}}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}.vehicle-shot,.vehicle-shot img{min-height:210px}.routes{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:12px 16px}nav{display:none}.hero{min-height:440px;padding:65px 18px}.gallery{grid-template-columns:1fr}.vehicle-shot,.vehicle-shot img{min-height:220px}.car-photo{height:165px}.car-photo span{font-size:.7rem;left:8px;bottom:8px}.brand{font-size:1.25rem}section{padding:52px 16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -59,11 +59,13 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 </section>
 <section id="fotos">
  <div class="wrap">
-  <div class="section-head"><h2>Nuestra camioneta</h2><p>Servicio de traslado en Nissan Rogue S blanca 4x4.</p></div>
+  <div class="section-head"><h2>Nuestra camioneta</h2><p>Nissan Rogue S blanca · tres vistas del vehículo.</p></div>
   <div class="gallery">
-   <div class="glass vehicle-main"><img src="https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png" alt="Nissan Rogue S blanca 4x4, vista frontal ilustrativa" loading="lazy"></div>
-   <div class="glass vehicle-info"><div class="eyebrow">Tu Ruta · Bayamo</div><h3>Nissan Rogue S blanca 4x4</h3><p>Una SUV preparada para acompañarte en tus recorridos por el Oriente de Cuba.</p><div class="vehicle-points"><div>🚙 <strong>SUV Nissan Rogue S</strong></div><div>⚙️ <strong>Tracción 4x4 / AWD</strong></div><div>🤍 <strong>Color blanco</strong></div><div>🧳 <strong>5 puertas · espacio para equipaje</strong></div></div><div class="vehicle-extra-photos"><img src="https://content.homenetiol.com/2000157/2065512/0x0/269b42c4012f453b9b49ceef85d7184f.jpg" alt="Nissan Rogue S blanca vista trasera, foto ilustrativa" loading="lazy"><img src="https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png" alt="Nissan Rogue S blanca vista frontal, foto ilustrativa" loading="lazy"></div><p style="font-size:.78rem;margin-top:16px">Fotos ilustrativas de una Nissan Rogue S blanca; no son fotografías del vehículo particular del servicio.</p></div>
+   <figure class="vehicle-shot"><img src="https://wieck-nissanao-production.s3.amazonaws.com/photos/128fc4e6fdf217287e6764c07dd58c23b3ab46af/thumbnail-720x404.jpg" alt="Nissan Rogue blanca, vista delantera tres cuartos" loading="lazy"><figcaption><span>Vista de frente</span></figcaption></figure>
+   <figure class="vehicle-shot"><img src="https://wieck-nissanao-production.s3.amazonaws.com/photos/84568d95d2538a49e9bed82146c318300ede2d89/thumbnail-720x404.jpg" alt="Nissan Rogue blanca, vista lateral completa" loading="lazy"><figcaption><span>Vista de lado</span></figcaption></figure>
+   <figure class="vehicle-shot"><img src="https://wieck-nissanao-production.s3.amazonaws.com/photos/4eb16ed0ef8400eb20c6039187d7b40676844a74/thumbnail-720x404.jpg" alt="Nissan Rogue blanca, vista trasera" loading="lazy"><figcaption><span>Vista de atrás</span></figcaption></figure>
   </div>
+  <p class="note">Fotos oficiales ilustrativas de Nissan Rogue 2024 en color blanco perlado; no son fotografías del vehículo particular. <a href="https://usa.nissannews.com/en-US/releases/2024-nissan-rogue-exterior" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">Fuente: galería oficial de Nissan</a>.</p>
  </div>
 </section>
 <section id="precios">
