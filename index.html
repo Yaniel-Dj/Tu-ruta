@@ -425,7 +425,7 @@ tripForm.addEventListener('submit',function(e){
  e.preventDefault();
  const data=new FormData(this);
  const rawTime=String(data.get('hora')||'');
- const match=rawTime.match(/^([01]\\d|2[0-3]):([0-5]\\d)$/);
+ const match=rawTime.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
  if(!match){this.querySelector('input[name="hora"]').reportValidity();return;}
  const hour12=(Number(match[1])%12)||12;
  const formattedHour=String(hour12).padStart(2,'0')+':'+match[2]+' '+data.get('periodo');
