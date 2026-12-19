@@ -359,13 +359,12 @@ footer strong{color:#f4f7ff}
      <input type="date" name="fecha" required>
     </label>
     <label class="time-field">Hora aproximada
-     <input type="text" name="hora" placeholder="HH:MM" inputmode="numeric" autocomplete="off" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" title="Escribe la hora, por ejemplo 09:30" required>
-     <span class="time-period-label">Período del día</span>
-     <span class="time-period" role="group" aria-label="Período del día">
-      <button class="time-period-btn is-active" type="button" data-period="AM" aria-pressed="true">AM</button>
-      <button class="time-period-btn" type="button" data-period="PM" aria-pressed="false">PM</button>
-     </span>
-     <input type="hidden" name="periodo" value="AM">
+     <select name="hora" required>
+      <option value="">Selecciona una hora</option>
+      <option>6:00 AM</option><option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option>
+      <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+      <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+     </select>
     </label>
     <label>Pasajeros
      <select name="pasajeros" required>
@@ -435,25 +434,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
 if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
 const tripForm=document.getElementById('tripRequest');
-const periodInput=tripForm.querySelector('input[name="periodo"]');
-tripForm.querySelectorAll('.time-period-btn').forEach(button=>{
- button.addEventListener('click',()=>{
-  periodInput.value=button.dataset.period;
-  tripForm.querySelectorAll('.time-period-btn').forEach(option=>{
-   const active=option===button;
-   option.classList.toggle('is-active',active);
-   option.setAttribute('aria-pressed',String(active));
-  });
- });
-});
 tripForm.addEventListener('submit',function(e){
  e.preventDefault();
  const data=new FormData(this);
- const rawTime=String(data.get('hora')||'').trim();
- const match=rawTime.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
- if(!match){this.querySelector('input[name="hora"]').reportValidity();return;}
- const hour12=(Number(match[1])%12)||12;
- const formattedHour=String(hour12).padStart(2,'0')+':'+match[2]+' '+data.get('periodo');
+ const formattedHour=String(data.get('hora')||'').trim();
+ if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
  const lines=[
   'Hola, quiero solicitar un viaje con Tu Ruta.',
   'Destino: '+data.get('destino'),
