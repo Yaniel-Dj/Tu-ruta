@@ -39,6 +39,22 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 @media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}.vehicle-shot,.vehicle-shot img{min-height:210px}.routes{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
 @media(max-width:560px){header{padding:12px 16px}nav{display:none}.hero{min-height:440px;padding:65px 18px}.gallery{grid-template-columns:1fr}.vehicle-shot,.vehicle-shot img{min-height:220px}.car-photo{height:165px}.car-photo span{font-size:.7rem;left:8px;bottom:8px}.brand{font-size:1.25rem}section{padding:52px 16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Visor de fotos a pantalla completa */
+.vehicle-shot{cursor:zoom-in}
+.photo-viewer{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:64px 18px 28px;background:rgba(2,5,10,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.photo-viewer.is-open{display:flex}
+.photo-viewer img{display:block;max-width:min(1100px,94vw);max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.photo-viewer-caption{position:absolute;top:22px;left:70px;right:70px;text-align:center;color:#fff;font-weight:800}
+.photo-viewer button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;cursor:pointer;backdrop-filter:blur(10px)}
+.photo-viewer button:hover{background:rgba(255,255,255,.24)}
+.photo-viewer .viewer-close{top:16px;right:18px;font-size:2rem}
+.photo-viewer .viewer-prev{left:18px;top:50%;transform:translateY(-50%)}
+.photo-viewer .viewer-next{right:18px;top:50%;transform:translateY(-50%)}
+.photo-viewer-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#d5dbe5;font-size:.9rem}
+body.viewer-active{overflow:hidden}
+@media(max-width:600px){.photo-viewer{padding:72px 12px 50px}.photo-viewer img{max-width:96vw;max-height:72vh}.photo-viewer button{width:43px;height:43px}.photo-viewer .viewer-prev{left:8px}.photo-viewer .viewer-next{right:8px}.photo-viewer-caption{top:24px;left:60px;right:60px;font-size:.9rem}}
+
 </style>
 </head>
 <body>
@@ -102,6 +118,69 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 </main>
 <footer><strong>🚙 Tu Ruta · Nissan Rogue S blanca 4x4</strong> · Salidas desde Bayamo · Oriente de Cuba<br><span>© <span id="year"></span> Tu Ruta. Todos los derechos reservados.</span></footer>
 <a class="float" href="https://wa.me/5358694855?text=Hola%2C%20quiero%20informacion%20sobre%20un%20viaje" aria-label="Abrir WhatsApp" target="_blank" rel="noopener">✆</a>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Galería de fotos del vehículo" aria-hidden="true">
+ <div class="photo-viewer-caption" id="photoViewerCaption">Nissan Rogue S blanca</div>
+ <button class="viewer-close" id="viewerClose" type="button" aria-label="Cerrar galería">×</button>
+ <button class="viewer-prev" id="viewerPrev" type="button" aria-label="Foto anterior">‹</button>
+ <img id="photoViewerImage" src="" alt="Foto ampliada de Nissan Rogue">
+ <button class="viewer-next" id="viewerNext" type="button" aria-label="Foto siguiente">›</button>
+ <div class="photo-viewer-count" id="photoViewerCount"></div>
+</div>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+ const shots=[...document.querySelectorAll('.vehicle-shot img')];
+ const viewer=document.getElementById('photoViewer');
+ const large=document.getElementById('photoViewerImage');
+ const caption=document.getElementById('photoViewerCaption');
+ const count=document.getElementById('photoViewerCount');
+ const close=document.getElementById('viewerClose');
+ let current=0,previousFocus=null;
+ function show(index){
+  current=(index+shots.length)%shots.length;
+  const img=shots[current];
+  large.src=img.currentSrc||img.src;
+  large.alt=img.alt;
+  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
+  count.textContent=(current+1)+' / '+shots.length;
+ }
+ function open(index){
+  previousFocus=document.activeElement;
+  show(index);
+  viewer.classList.add('is-open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.classList.add('viewer-active');
+  close.focus();
+ }
+ function dismiss(){
+  viewer.classList.remove('is-open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('viewer-active');
+  large.removeAttribute('src');
+  if(previousFocus) previousFocus.focus();
+ }
+ shots.forEach((img,index)=>{
+  img.closest('.vehicle-shot').setAttribute('tabindex','0');
+  img.closest('.vehicle-shot').setAttribute('role','button');
+  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
+  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
+  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
+  });
+ });
+ close.addEventListener('click',dismiss);
+ document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
+ document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
+ viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
+ document.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('is-open'))return;
+  if(e.key==='Escape')dismiss();
+  if(e.key==='ArrowLeft')show(current-1);
+  if(e.key==='ArrowRight')show(current+1);
+ });
+})();
+</script>
 </body>
 </html>
