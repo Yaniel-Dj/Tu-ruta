@@ -268,6 +268,15 @@ footer strong{color:#f4f7ff}
 @media(max-width:600px){.floating-btn{width:60px;height:60px;right:20px}.floating-btn.wa{bottom:20px}.floating-btn.sms{bottom:100px}.floating-btn .btn-icon-lg{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.floating-btn{animation:none!important;transition:none!important}}
 
+
+/* Selector AM/PM independiente para acompañar el reloj */
+.time-period-label{display:block;margin-top:9px;font-size:.86rem;color:var(--muted);font-weight:700}
+.time-period{display:flex;gap:8px;margin-top:7px}
+.time-period-btn{min-width:66px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:#f6f7f9;font:inherit;font-weight:850;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.time-period-btn:hover{transform:translateY(-1px)}
+.time-period-btn.is-active{background:linear-gradient(135deg,#ffe3a1,#c28b37);border-color:rgba(255,227,161,.8);color:#1c160b;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.time-period-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -325,6 +334,12 @@ footer strong{color:#f4f7ff}
     </label>
     <label>Hora aproximada
      <input type="time" name="hora" required>
+     <span class="time-period-label">Selecciona AM o PM:</span>
+     <span class="time-period" role="group" aria-label="Período del día">
+      <button class="time-period-btn is-active" type="button" data-period="AM" aria-pressed="true">AM</button>
+      <button class="time-period-btn" type="button" data-period="PM" aria-pressed="false">PM</button>
+     </span>
+     <input type="hidden" name="periodo" value="AM">
     </label>
     <label>Pasajeros
      <select name="pasajeros" required>
@@ -390,14 +405,31 @@ footer strong{color:#f4f7ff}
 document.getElementById('year').textContent=new Date().getFullYear();
 const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
 if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
-document.getElementById('tripRequest').addEventListener('submit',function(e){
+const tripForm=document.getElementById('tripRequest');
+const periodInput=tripForm.querySelector('input[name="periodo"]');
+tripForm.querySelectorAll('.time-period-btn').forEach(button=>{
+ button.addEventListener('click',()=>{
+  periodInput.value=button.dataset.period;
+  tripForm.querySelectorAll('.time-period-btn').forEach(option=>{
+   const active=option===button;
+   option.classList.toggle('is-active',active);
+   option.setAttribute('aria-pressed',String(active));
+  });
+ });
+});
+tripForm.addEventListener('submit',function(e){
  e.preventDefault();
  const data=new FormData(this);
+ const rawTime=String(data.get('hora')||'');
+ const match=rawTime.match(/^(\\d{2}):(\\d{2})$/);
+ if(!match){this.querySelector('input[name="hora"]').reportValidity();return;}
+ const hour12=(Number(match[1])%12)||12;
+ const formattedHour=String(hour12).padStart(2,'0')+':'+match[2]+' '+data.get('periodo');
  const lines=[
   'Hola, quiero solicitar un viaje con Tu Ruta.',
   'Destino: '+data.get('destino'),
   'Fecha: '+data.get('fecha'),
-  'Hora: '+data.get('hora'),
+  'Hora: '+formattedHour,
   'Pasajeros: '+data.get('pasajeros'),
   data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
   'Por favor, confírmame disponibilidad y precio. Gracias.'
