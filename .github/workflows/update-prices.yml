@@ -1,0 +1,58 @@
+name: Update Tu Ruta prices
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update-prices:
+    if: startsWith(github.event.issue.title, '[RUTA] Actualizar precios') && github.event.issue.user.login == 'Yaniel-Dj'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate and update prices
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import json, os, re, pathlib
+          body = os.environ.get("ISSUE_BODY", "")
+          match = re.search(r"^PRECIOS:\s*(.+)$", body, re.MULTILINE)
+          if not match:
+              raise SystemExit("Falta la línea PRECIOS.")
+          allowed = {"santiago", "holguin", "guantanamo", "manzanillo", "lastunas", "bayamo"}
+          prices = {}
+          for item in match.group(1).split(";"):
+              if "=" not in item:
+                  raise SystemExit("Formato de precio incorrecto.")
+              key, value = [part.strip() for part in item.split("=", 1)]
+              if key not in allowed or (value.lower() != "consultar" and not re.fullmatch(r"\$?\d{1,5}(?:[.,]\d{1,2})?", value)):
+                  raise SystemExit("Precio no válido: " + key)
+              prices[key] = "Consultar" if value.lower() == "consultar" else value.lstrip("$").replace(",", ".")
+          if set(prices) != allowed:
+              raise SystemExit("Faltan destinos en la lista de precios.")
+          pathlib.Path("prices.json").write_text(json.dumps(prices, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git commit -m "Update Tu Ruta prices"
+          git push
+
+      - name: Confirm issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body "✅ Tarifas actualizadas en prices.json y publicadas para todos."
+          gh issue close "$ISSUE_NUMBER" --repo "$REPOSITORY"
