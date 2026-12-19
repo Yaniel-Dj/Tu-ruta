@@ -325,6 +325,37 @@ footer strong{color:#f4f7ff}
 .route-admin-hint{font-size:11px!important;color:#9eb7d6!important}
 @media(max-width:600px){.route-admin-open{width:22px;height:22px;font-size:15px;margin-left:5px}.route-admin-fields{grid-template-columns:1fr}}
 
+
+/* Ajuste de escala y anchura: lectura cómoda en móviles y escritorio */
+html{width:100%;min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:320px;margin:0;font-size:16px}
+main{width:100%}
+.wrap{width:min(100%,1120px);margin-inline:auto}
+header{width:100%;min-width:0}
+img{max-width:100%}
+@media(max-width:600px){
+ body{font-size:16px}
+ .top{font-size:.78rem;line-height:1.45;padding:9px 12px}
+ header{padding:12px 14px;gap:8px}
+ .brand{font-size:1.18rem;line-height:1.15}
+ .brand small{font-size:.58rem;letter-spacing:1.2px}
+ header>.btn{padding:10px 13px;font-size:.88rem}
+ .route-admin-open{flex:0 0 25px;width:25px;height:25px;margin-left:1px;font-size:17px}
+ section{padding:44px 14px}
+ .hero{min-height:420px;padding:58px 18px}
+ h1{font-size:clamp(2.35rem,10vw,3.3rem);letter-spacing:-1px}
+ .hero p,.section-head p,.route p,.trip-form p{font-size:1rem;line-height:1.55}
+ .section-head h2{font-size:1.85rem}
+ .route{padding:19px 16px}
+ .route h3{font-size:1.12rem}
+ .price{font-size:2rem}
+ .trip-form{width:100%;padding:20px 15px}
+ .trip-fields input,.trip-fields select{font-size:16px}
+ .vehicle-profile{gap:16px}
+ .vehicle-profile-copy{padding:20px}
+ .contact{padding:30px 18px}
+ .route-admin-box{padding:22px 18px}
+}
 </style>
 </head>
 <body>
@@ -469,319 +500,222 @@ footer strong{color:#f4f7ff}
 
 <!-- BOTÓN FLOTANTE WHATSAPP, siguiendo el estilo de PizzaMax -->
 <a class="floating-btn wa" href="https://api.whatsapp.com/send?phone=5358694855&text=Hola%21%20Quiero%20consultar%20un%20viaje%20con%20Tu%20Ruta" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
- <svg class="btn-icon-lg" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-</a>
+ <svg class="btn-icon-lg" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Panel administrativo de tarifas
+  const adminButton = document.getElementById('routeAdminOpen');
+  const modal = document.getElementById('routeAdminModal');
+  const form = document.getElementById('routeAdminForm');
+  const closeButton = document.getElementById('routeAdminClose');
+  const user = document.getElementById('routeAdminUser');
+  const pass = document.getElementById('routeAdminPass');
+  const error = document.getElementById('routeAdminError');
+  const loginFields = document.getElementById('routeAdminLoginFields');
+  const priceFields = document.getElementById('routeAdminPriceFields');
+  const submit = document.getElementById('routeAdminSubmit');
+  const publish = document.getElementById('routeAdminPublish');
+  const logout = document.getElementById('routeAdminLogout');
+  const hint = document.getElementById('routeAdminHint');
+  const priceInputs = [...document.querySelectorAll('[data-price-key]')];
+  const priceKeys = ['santiago','holguin','guantanamo','manzanillo','lastunas','bayamo'];
+  let adminActive = false;
+  let currentPrices = {santiago:'65',holguin:'35',guantanamo:'95',manzanillo:'Consultar',lastunas:'Consultar',bayamo:'10'};
 
-<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Galería de fotos del vehículo" aria-hidden="true">
- <div class="photo-viewer-caption" id="photoViewerCaption">Nissan Rogue S blanca</div>
- <button class="viewer-close" id="viewerClose" type="button" aria-label="Cerrar galería">×</button>
- <button class="viewer-prev" id="viewerPrev" type="button" aria-label="Foto anterior">‹</button>
- <img id="photoViewerImage" src="" alt="Foto ampliada de Nissan Rogue">
- <button class="viewer-next" id="viewerNext" type="button" aria-label="Foto siguiente">›</button>
- <div class="photo-viewer-count" id="photoViewerCount"></div>
-</div>
-
-<script>
-
-(function(){
- const modal=document.getElementById('routeAdminModal');
- const form=document.getElementById('routeAdminForm');
- const user=document.getElementById('routeAdminUser');
- const pass=document.getElementById('routeAdminPass');
- const error=document.getElementById('routeAdminError');
- const loginFields=document.getElementById('routeAdminLoginFields');
- const priceFields=document.getElementById('routeAdminPriceFields');
- const submit=document.getElementById('routeAdminSubmit');
- const publish=document.getElementById('routeAdminPublish');
- const logout=document.getElementById('routeAdminLogout');
- const hint=document.getElementById('routeAdminHint');
- const priceInputs=[...document.querySelectorAll('[data-price-key]')];
- const keys=['santiago','holguin','guantanamo','manzanillo','lastunas','bayamo'];
- let active=false;
- let currentPrices={santiago:'65',holguin:'35',guantanamo:'95',manzanillo:'Consultar',lastunas:'Consultar',bayamo:'10'};
- function clean(value){return String(value||'').trim()||'Consultar';}
- function renderPrices(prices){
-  document.querySelectorAll('.route').forEach((card,index)=>{
-   const price=card.querySelector('.price');if(!price)return;
-   const key=keys[index];if(!key)return;
-   const value=clean(prices[key]);
-   const small=price.querySelector('small');
-   price.firstChild.textContent=value==='Consultar'?'Consultar':(value.startsWith('
-const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
-if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
-const tripForm=document.getElementById('tripRequest');
-tripForm.addEventListener('submit',function(e){
- e.preventDefault();
- const data=new FormData(this);
- const formattedHour=String(data.get('hora')||'').trim();
- if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
- const lines=[
-  'Hola, quiero solicitar un viaje con Tu Ruta.',
-  'Destino: '+data.get('destino'),
-  'Fecha: '+data.get('fecha'),
-  'Hora: '+formattedHour,
-  'Pasajeros: '+data.get('pasajeros'),
-  data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
-  'Por favor, confírmame disponibilidad y precio. Gracias.'
- ].filter(Boolean);
- const message=encodeURIComponent(lines.join('\n'));
- const channel=e.submitter ? e.submitter.value : 'whatsapp';
- const destination=channel==='sms'
-  ? 'sms:+5358694855?body='+message
-  : 'https://wa.me/5358694855?text='+message;
- window.location.href=destination;
-});
-(function(){
- const shots=[...document.querySelectorAll('.vehicle-shot img')];
- const viewer=document.getElementById('photoViewer');
- const large=document.getElementById('photoViewerImage');
- const caption=document.getElementById('photoViewerCaption');
- const count=document.getElementById('photoViewerCount');
- const close=document.getElementById('viewerClose');
- let current=0,previousFocus=null;
- function show(index){
-  current=(index+shots.length)%shots.length;
-  const img=shots[current];
-  large.src=img.currentSrc||img.src;
-  large.alt=img.alt;
-  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
-  count.textContent=(current+1)+' / '+shots.length;
- }
- function open(index){
-  previousFocus=document.activeElement;
-  show(index);
-  viewer.classList.add('is-open');
-  viewer.setAttribute('aria-hidden','false');
-  document.body.classList.add('viewer-active');
-  close.focus();
- }
- function dismiss(){
-  viewer.classList.remove('is-open');
-  viewer.setAttribute('aria-hidden','true');
-  document.body.classList.remove('viewer-active');
-  large.removeAttribute('src');
-  if(previousFocus) previousFocus.focus();
- }
- shots.forEach((img,index)=>{
-  img.closest('.vehicle-shot').setAttribute('tabindex','0');
-  img.closest('.vehicle-shot').setAttribute('role','button');
-  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
-  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
-  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
-   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
-  });
- });
- close.addEventListener('click',dismiss);
- document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
- document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
- viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
- document.addEventListener('keydown',e=>{
-  if(!viewer.classList.contains('is-open'))return;
-  if(e.key==='Escape')dismiss();
-  if(e.key==='ArrowLeft')show(current-1);
-  if(e.key==='ArrowRight')show(current+1);
- });
-})();
-</script>
-</body>
-</html>)?value:'
-const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
-if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
-const tripForm=document.getElementById('tripRequest');
-tripForm.addEventListener('submit',function(e){
- e.preventDefault();
- const data=new FormData(this);
- const formattedHour=String(data.get('hora')||'').trim();
- if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
- const lines=[
-  'Hola, quiero solicitar un viaje con Tu Ruta.',
-  'Destino: '+data.get('destino'),
-  'Fecha: '+data.get('fecha'),
-  'Hora: '+formattedHour,
-  'Pasajeros: '+data.get('pasajeros'),
-  data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
-  'Por favor, confírmame disponibilidad y precio. Gracias.'
- ].filter(Boolean);
- const message=encodeURIComponent(lines.join('\n'));
- const channel=e.submitter ? e.submitter.value : 'whatsapp';
- const destination=channel==='sms'
-  ? 'sms:+5358694855?body='+message
-  : 'https://wa.me/5358694855?text='+message;
- window.location.href=destination;
-});
-(function(){
- const shots=[...document.querySelectorAll('.vehicle-shot img')];
- const viewer=document.getElementById('photoViewer');
- const large=document.getElementById('photoViewerImage');
- const caption=document.getElementById('photoViewerCaption');
- const count=document.getElementById('photoViewerCount');
- const close=document.getElementById('viewerClose');
- let current=0,previousFocus=null;
- function show(index){
-  current=(index+shots.length)%shots.length;
-  const img=shots[current];
-  large.src=img.currentSrc||img.src;
-  large.alt=img.alt;
-  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
-  count.textContent=(current+1)+' / '+shots.length;
- }
- function open(index){
-  previousFocus=document.activeElement;
-  show(index);
-  viewer.classList.add('is-open');
-  viewer.setAttribute('aria-hidden','false');
-  document.body.classList.add('viewer-active');
-  close.focus();
- }
- function dismiss(){
-  viewer.classList.remove('is-open');
-  viewer.setAttribute('aria-hidden','true');
-  document.body.classList.remove('viewer-active');
-  large.removeAttribute('src');
-  if(previousFocus) previousFocus.focus();
- }
- shots.forEach((img,index)=>{
-  img.closest('.vehicle-shot').setAttribute('tabindex','0');
-  img.closest('.vehicle-shot').setAttribute('role','button');
-  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
-  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
-  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
-   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
-  });
- });
- close.addEventListener('click',dismiss);
- document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
- document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
- viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
- document.addEventListener('keydown',e=>{
-  if(!viewer.classList.contains('is-open'))return;
-  if(e.key==='Escape')dismiss();
-  if(e.key==='ArrowLeft')show(current-1);
-  if(e.key==='ArrowRight')show(current+1);
- });
-})();
-</script>
-</body>
-</html>+value);
-   if(small&&value==='Consultar')small.textContent='tarifa del viaje';
-   else if(small&&small.textContent.includes('ficticio'))small.textContent=key==='bayamo'?'USD · desde':'USD · tarifa publicada';
-  });
- }
- function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');if(active)showEditor();else user.focus();}
- function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
- function showEditor(){
-  active=true;loginFields.hidden=true;priceFields.hidden=false;submit.hidden=true;publish.hidden=false;logout.hidden=false;
-  error.textContent='';priceInputs.forEach(input=>input.value=clean(currentPrices[input.dataset.priceKey]));
- }
- function reset(){active=false;loginFields.hidden=false;priceFields.hidden=true;submit.hidden=false;publish.hidden=true;logout.hidden=true;user.value='';pass.value='';error.textContent='';}
- document.getElementById('routeAdminOpen').addEventListener('click',open);
- document.getElementById('routeAdminClose').addEventListener('click',close);
- modal.addEventListener('click',e=>{if(e.target===modal)close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(user.value.trim()==='yaniel'&&pass.value==='yaniel1230'){showEditor();pass.value='';}
-  else error.textContent='Usuario o contraseña incorrectos.';
- });
- logout.addEventListener('click',()=>{reset();close();});
- async function loadSharedPrices(){
-  try{const response=await fetch('prices.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('No se pudo leer prices.json');const data=await response.json();currentPrices={...currentPrices,...data};renderPrices(currentPrices);}
-  catch(e){console.warn('No se pudieron cargar las tarifas compartidas:',e);}
- }
- publish.addEventListener('click',()=>{
-  if(!active)return;
-  const values={};
-  for(const input of priceInputs){
-   const value=clean(input.value);
-   if(value!=='Consultar'&&!/^\$?\d{1,5}(?:[.,]\d{1,2})?$/.test(value)){error.textContent='Usa un importe numérico o la palabra «Consultar».';input.focus();return;}
-   values[input.dataset.priceKey]=value.replace(/^\$/,'');
+  function cleanPrice(value) {
+    return String(value ?? '').trim() || 'Consultar';
   }
-  const line='PRECIOS: '+keys.map(key=>key+'='+values[key]).join(';');
-  const body='Actualización de tarifas solicitada desde el panel administrativo de Tu Ruta.\n\n'+line;
-  const url='https://github.com/Yaniel-Dj/Tu-ruta/issues/new?title='+encodeURIComponent('[RUTA] Actualizar precios')+'&body='+encodeURIComponent(body);
-  window.open(url,'_blank','noopener');
-  hint.textContent='GitHub se abrió. Confirma la publicación con tu cuenta Yaniel-Dj. Cuando Actions termine, recarga Tu Ruta.';
-  error.textContent='';
- });
- loadSharedPrices();
-})();
-
-document.getElementById('year').textContent=new Date().getFullYear();
-const tripDate=document.querySelector('#tripRequest input[name="fecha"]');
-if(tripDate){const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);tripDate.min=localToday;}
-const tripForm=document.getElementById('tripRequest');
-tripForm.addEventListener('submit',function(e){
- e.preventDefault();
- const data=new FormData(this);
- const formattedHour=String(data.get('hora')||'').trim();
- if(!formattedHour){this.querySelector('select[name="hora"]').reportValidity();return;}
- const lines=[
-  'Hola, quiero solicitar un viaje con Tu Ruta.',
-  'Destino: '+data.get('destino'),
-  'Fecha: '+data.get('fecha'),
-  'Hora: '+formattedHour,
-  'Pasajeros: '+data.get('pasajeros'),
-  data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
-  'Por favor, confírmame disponibilidad y precio. Gracias.'
- ].filter(Boolean);
- const message=encodeURIComponent(lines.join('\n'));
- const channel=e.submitter ? e.submitter.value : 'whatsapp';
- const destination=channel==='sms'
-  ? 'sms:+5358694855?body='+message
-  : 'https://wa.me/5358694855?text='+message;
- window.location.href=destination;
-});
-(function(){
- const shots=[...document.querySelectorAll('.vehicle-shot img')];
- const viewer=document.getElementById('photoViewer');
- const large=document.getElementById('photoViewerImage');
- const caption=document.getElementById('photoViewerCaption');
- const count=document.getElementById('photoViewerCount');
- const close=document.getElementById('viewerClose');
- let current=0,previousFocus=null;
- function show(index){
-  current=(index+shots.length)%shots.length;
-  const img=shots[current];
-  large.src=img.currentSrc||img.src;
-  large.alt=img.alt;
-  caption.textContent=img.closest('figure').querySelector('figcaption span')?.textContent||'Nissan Rogue S blanca';
-  count.textContent=(current+1)+' / '+shots.length;
- }
- function open(index){
-  previousFocus=document.activeElement;
-  show(index);
-  viewer.classList.add('is-open');
-  viewer.setAttribute('aria-hidden','false');
-  document.body.classList.add('viewer-active');
-  close.focus();
- }
- function dismiss(){
-  viewer.classList.remove('is-open');
-  viewer.setAttribute('aria-hidden','true');
-  document.body.classList.remove('viewer-active');
-  large.removeAttribute('src');
-  if(previousFocus) previousFocus.focus();
- }
- shots.forEach((img,index)=>{
-  img.closest('.vehicle-shot').setAttribute('tabindex','0');
-  img.closest('.vehicle-shot').setAttribute('role','button');
-  img.closest('.vehicle-shot').setAttribute('aria-label','Ampliar '+img.alt);
-  img.closest('.vehicle-shot').addEventListener('click',()=>open(index));
-  img.closest('.vehicle-shot').addEventListener('keydown',e=>{
-   if(e.key==='Enter'||e.key===' '){e.preventDefault();open(index);}
+  function renderPrices(prices) {
+    document.querySelectorAll('.route').forEach((card,index) => {
+      const price = card.querySelector('.price');
+      const key = priceKeys[index];
+      if (!price || !key) return;
+      const value = cleanPrice(prices[key]);
+      const textNode = [...price.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+      if (textNode) textNode.textContent = value === 'Consultar' ? 'Consultar ' : (value.startsWith('$') ? value : '$' + value) + ' ';
+      const small = price.querySelector('small');
+      if (small) {
+        if (value === 'Consultar') small.textContent = 'tarifa del viaje';
+        else if (small.textContent.includes('ficticio')) small.textContent = key === 'bayamo' ? 'USD · desde' : 'USD · tarifa publicada';
+      }
+    });
+  }
+  function openAdmin() {
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    if (adminActive) showEditor();
+    else window.setTimeout(() => user?.focus(), 80);
+  }
+  function closeAdmin() {
+    modal?.classList.remove('open');
+    modal?.setAttribute('aria-hidden','true');
+  }
+  function showEditor() {
+    adminActive = true;
+    loginFields.hidden = true;
+    priceFields.hidden = false;
+    submit.hidden = true;
+    publish.hidden = false;
+    logout.hidden = false;
+    error.textContent = '';
+    priceInputs.forEach(input => input.value = cleanPrice(currentPrices[input.dataset.priceKey]));
+  }
+  function resetAdmin() {
+    adminActive = false;
+    loginFields.hidden = false;
+    priceFields.hidden = true;
+    submit.hidden = false;
+    publish.hidden = true;
+    logout.hidden = true;
+    user.value = '';
+    pass.value = '';
+    error.textContent = '';
+  }
+  adminButton?.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    openAdmin();
   });
- });
- close.addEventListener('click',dismiss);
- document.getElementById('viewerPrev').addEventListener('click',()=>show(current-1));
- document.getElementById('viewerNext').addEventListener('click',()=>show(current+1));
- viewer.addEventListener('click',e=>{if(e.target===viewer)dismiss();});
- document.addEventListener('keydown',e=>{
-  if(!viewer.classList.contains('is-open'))return;
-  if(e.key==='Escape')dismiss();
-  if(e.key==='ArrowLeft')show(current-1);
-  if(e.key==='ArrowRight')show(current+1);
- });
-})();
+  closeButton?.addEventListener('click', closeAdmin);
+  modal?.addEventListener('click', event => { if (event.target === modal) closeAdmin(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal?.classList.contains('open')) closeAdmin();
+  });
+  form?.addEventListener('submit', event => {
+    event.preventDefault();
+    if (user.value.trim().toLowerCase() === 'yaniel' && pass.value === 'yaniel1230') {
+      showEditor();
+      pass.value = '';
+    } else {
+      error.textContent = 'Usuario o contraseña incorrectos.';
+      pass.focus();
+    }
+  });
+  logout?.addEventListener('click', () => { resetAdmin(); closeAdmin(); });
+
+  async function loadSharedPrices() {
+    try {
+      const response = await fetch('prices.json?t=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error('No se pudo leer prices.json');
+      currentPrices = {...currentPrices, ...await response.json()};
+      renderPrices(currentPrices);
+    } catch (err) {
+      console.warn('No se pudieron cargar las tarifas compartidas:', err);
+    }
+  }
+  publish?.addEventListener('click', () => {
+    if (!adminActive) return;
+    const values = {};
+    for (const input of priceInputs) {
+      const value = cleanPrice(input.value);
+      if (value !== 'Consultar' && !/^\$?\d{1,5}(?:[.,]\d{1,2})?$/.test(value)) {
+        error.textContent = 'Usa un importe numérico o la palabra «Consultar».';
+        input.focus();
+        return;
+      }
+      values[input.dataset.priceKey] = value.replace(/^\$/,'');
+    }
+    const line = 'PRECIOS: ' + priceKeys.map(key => key + '=' + values[key]).join(';');
+    const body = 'Actualización de tarifas solicitada desde el panel administrativo de Tu Ruta.\n\n' + line;
+    const url = 'https://github.com/Yaniel-Dj/Tu-ruta/issues/new?title=' +
+      encodeURIComponent('[RUTA] Actualizar precios') + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank', 'noopener');
+    hint.textContent = 'GitHub se abrió. Confirma la publicación con tu cuenta Yaniel-Dj. Cuando Actions termine, recarga Tu Ruta.';
+    error.textContent = '';
+  });
+  loadSharedPrices();
+
+  // Fecha mínima y envío del formulario de viaje
+  const tripDate = document.querySelector('#tripRequest input[name="fecha"]');
+  if (tripDate) {
+    const today = new Date();
+    tripDate.min = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
+  const tripForm = document.getElementById('tripRequest');
+  tripForm?.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const data = new FormData(this);
+    const formattedHour = String(data.get('hora') || '').trim();
+    if (!formattedHour) {
+      this.querySelector('select[name="hora"]')?.reportValidity();
+      return;
+    }
+    const lines = [
+      'Hola, quiero solicitar un viaje con Tu Ruta.',
+      'Destino: ' + data.get('destino'),
+      'Fecha: ' + data.get('fecha'),
+      'Hora: ' + formattedHour,
+      'Pasajeros: ' + data.get('pasajeros'),
+      data.get('recogida') ? 'Punto de recogida: ' + data.get('recogida') : '',
+      'Por favor, confírmame disponibilidad y precio. Gracias.'
+    ].filter(Boolean);
+    const message = encodeURIComponent(lines.join('\n'));
+    const channel = event.submitter ? event.submitter.value : 'whatsapp';
+    window.location.href = channel === 'sms'
+      ? 'sms:+5358694855?body=' + message
+      : 'https://wa.me/5358694855?text=' + message;
+  });
+
+  // Galería ampliable del vehículo
+  const shots = [...document.querySelectorAll('.vehicle-shot img')];
+  const viewer = document.getElementById('photoViewer');
+  const large = document.getElementById('photoViewerImage');
+  const caption = document.getElementById('photoViewerCaption');
+  const count = document.getElementById('photoViewerCount');
+  const viewerClose = document.getElementById('viewerClose');
+  let currentPhoto = 0;
+  let previousFocus = null;
+  function showPhoto(index) {
+    if (!shots.length || !large) return;
+    currentPhoto = (index + shots.length) % shots.length;
+    const img = shots[currentPhoto];
+    large.src = img.currentSrc || img.src;
+    large.alt = img.alt;
+    if (caption) caption.textContent = img.closest('figure')?.querySelector('figcaption span')?.textContent || 'Nissan Rogue S blanca';
+    if (count) count.textContent = (currentPhoto + 1) + ' / ' + shots.length;
+  }
+  function openPhoto(index) {
+    previousFocus = document.activeElement;
+    showPhoto(index);
+    viewer?.classList.add('is-open');
+    viewer?.setAttribute('aria-hidden','false');
+    document.body.classList.add('viewer-active');
+    viewerClose?.focus();
+  }
+  function closePhoto() {
+    viewer?.classList.remove('is-open');
+    viewer?.setAttribute('aria-hidden','true');
+    document.body.classList.remove('viewer-active');
+    large?.removeAttribute('src');
+    previousFocus?.focus();
+  }
+  shots.forEach((img,index) => {
+    const figure = img.closest('.vehicle-shot');
+    figure?.setAttribute('tabindex','0');
+    figure?.setAttribute('role','button');
+    figure?.setAttribute('aria-label','Ampliar ' + img.alt);
+    figure?.addEventListener('click', () => openPhoto(index));
+    figure?.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPhoto(index);
+      }
+    });
+  });
+  viewerClose?.addEventListener('click', closePhoto);
+  document.getElementById('viewerPrev')?.addEventListener('click', () => showPhoto(currentPhoto - 1));
+  document.getElementById('viewerNext')?.addEventListener('click', () => showPhoto(currentPhoto + 1));
+  viewer?.addEventListener('click', event => { if (event.target === viewer) closePhoto(); });
+  document.addEventListener('keydown', event => {
+    if (!viewer?.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closePhoto();
+    if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+    if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
+  });
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+});
 </script>
 </body>
 </html>
