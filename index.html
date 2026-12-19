@@ -261,6 +261,28 @@ footer strong{color:#f4f7ff}
 .route-actions{display:flex;gap:10px;margin:16px 24px 0}.route .route-actions .btn{flex:1;width:auto;margin:0;padding:12px 10px}.route-actions .btn.sms{background:linear-gradient(135deg,#d9efff,#72baff);color:#062344}
 @media(max-width:420px){.route-actions{gap:8px}.route .route-actions .btn{padding:11px 7px;font-size:.88rem}}
 
+
+/* Formulario de solicitud: campos alineados y canales de envío funcionales */
+.trip-form{width:min(100%,760px);padding:clamp(18px,3vw,30px);margin:30px auto 0;overflow:visible}
+.trip-fields{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:18px}
+.trip-fields label{min-width:0;align-content:start;align-items:stretch;gap:8px;line-height:1.35}
+.trip-fields input,.trip-fields select{display:block;width:100%;min-width:0;height:48px;min-height:48px;margin:0}
+.trip-fields .time-field{grid-template-rows:auto 48px auto auto}
+.time-period-label{margin:0!important;line-height:1.25}
+.time-period{display:flex;gap:10px;margin:0}
+.time-period-btn{flex:1;min-height:42px}
+.trip-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.trip-form .trip-actions .btn{width:100%;min-width:0;min-height:49px;margin:0;padding:12px 14px;cursor:pointer;text-align:center}
+.trip-form .trip-actions .btn.sms{background:linear-gradient(135deg,#d9efff,#72baff);color:#062344}
+.trip-help{line-height:1.5}
+@media(max-width:650px){
+ .trip-form{padding:19px 16px}
+ .trip-fields{grid-template-columns:minmax(0,1fr);gap:15px}
+ .trip-fields .full{grid-column:1}
+ .trip-actions{grid-template-columns:1fr;gap:10px}
+ .trip-form .trip-actions .btn{min-height:48px}
+}
+
 /* Botones flotantes dobles: mismo comportamiento visual que PizzaMax */
 .floating-btn{position:fixed;right:25px;z-index:999;width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;border:1px solid rgba(255,255,255,.24);text-decoration:none;transition:transform .2s,filter .2s; -webkit-tap-highlight-color:transparent}
 .floating-btn:hover{transform:scale(1.06);filter:brightness(1.08)}
@@ -325,7 +347,7 @@ footer strong{color:#f4f7ff}
 
   <form class="glass trip-form" id="tripRequest">
    <h3>🗓️ Solicita tu viaje</h3>
-   <p>Completa los datos y se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+   <p>Completa los datos y elige cómo quieres enviar tu solicitud.</p>
    <div class="trip-fields">
     <label>Destino
      <select name="destino" required>
@@ -336,9 +358,9 @@ footer strong{color:#f4f7ff}
     <label>Fecha
      <input type="date" name="fecha" required>
     </label>
-    <label>Hora aproximada
-     <input type="text" name="hora" placeholder="HH:MM" inputmode="numeric" autocomplete="off" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" title="Escribe la hora en formato de 24 horas, por ejemplo 09:30" required>
-     <span class="time-period-label">Selecciona AM o PM:</span>
+    <label class="time-field">Hora aproximada
+     <input type="text" name="hora" placeholder="HH:MM" inputmode="numeric" autocomplete="off" maxlength="5" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" title="Escribe la hora, por ejemplo 09:30" required>
+     <span class="time-period-label">Período del día</span>
      <span class="time-period" role="group" aria-label="Período del día">
       <button class="time-period-btn is-active" type="button" data-period="AM" aria-pressed="true">AM</button>
       <button class="time-period-btn" type="button" data-period="PM" aria-pressed="false">PM</button>
@@ -354,7 +376,10 @@ footer strong{color:#f4f7ff}
      <input type="text" name="recogida" placeholder="Barrio, dirección o referencia">
     </label>
    </div>
-   <button class="btn whatsapp" type="submit">💬 Preparar solicitud por WhatsApp</button>
+   <div class="trip-actions">
+    <button class="btn whatsapp" type="submit" name="canal" value="whatsapp">💬 Enviar por WhatsApp</button>
+    <button class="btn sms" type="submit" name="canal" value="sms">✉️ Enviar por SMS</button>
+   </div>
    <p class="trip-help">La solicitud no confirma una reserva. El viaje y la disponibilidad se coordinan directamente.</p>
   </form>
 
@@ -424,7 +449,7 @@ tripForm.querySelectorAll('.time-period-btn').forEach(button=>{
 tripForm.addEventListener('submit',function(e){
  e.preventDefault();
  const data=new FormData(this);
- const rawTime=String(data.get('hora')||'');
+ const rawTime=String(data.get('hora')||'').trim();
  const match=rawTime.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
  if(!match){this.querySelector('input[name="hora"]').reportValidity();return;}
  const hour12=(Number(match[1])%12)||12;
@@ -438,7 +463,12 @@ tripForm.addEventListener('submit',function(e){
   data.get('recogida')?'Punto de recogida: '+data.get('recogida'):'',
   'Por favor, confírmame disponibilidad y precio. Gracias.'
  ].filter(Boolean);
- window.open('https://wa.me/5358694855?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+ const message=encodeURIComponent(lines.join('\n'));
+ const channel=e.submitter ? e.submitter.value : 'whatsapp';
+ const destination=channel==='sms'
+  ? 'sms:+5358694855?body='+message
+  : 'https://wa.me/5358694855?text='+message;
+ window.location.href=destination;
 });
 (function(){
  const shots=[...document.querySelectorAll('.vehicle-shot img')];
