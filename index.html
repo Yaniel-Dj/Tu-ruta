@@ -3,55 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050608">
-<title>Tu Ruta | Bayamo</title>
-<meta name="description" content="Tu Ruta desde Bayamo. Contacta por WhatsApp o mensaje y consulta tu viaje.">
+<meta name="theme-color" content="#080b10">
+<title>Nissan Rogue S | Tu Ruta</title>
+<meta name="description" content="Conoce la Nissan Rogue S de Tu Ruta. Consulta disponibilidad y detalles por WhatsApp o mensaje.">
 <style>
-:root{--line:rgba(255,255,255,.15);--muted:#aeb6c4}
+:root{--bg:#080b10;--panel:#111720;--line:rgba(255,255,255,.11);--muted:#aab4c2;--blue:#83c5ff;--white:#f6f8fb}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:30px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 12% 0%,rgba(12,67,145,.2),transparent 38%),radial-gradient(ellipse at 92% 42%,rgba(166,18,43,.10),transparent 32%),#050608;color:#f7f8fb;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(100%,960px)}
-header{text-align:center;margin-bottom:24px}
-h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-1.2px;margin-bottom:5px}
-header p{color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.photo{position:relative;overflow:hidden;min-height:220px;border:1px solid var(--line);border-radius:20px;background:#111;box-shadow:0 18px 45px rgba(0,0,0,.4)}
-.photo img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;transition:transform .35s}
-.photo:hover img{transform:scale(1.035)}
-.photo span{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:30px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.2);font-size:.85rem;font-weight:750}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:25px auto 0}
-.btn{min-width:190px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:850;transition:transform .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.whatsapp{background:linear-gradient(135deg,#35e47c,#159b51);color:#062411;box-shadow:0 8px 24px rgba(37,211,102,.22)}
-.sms{background:linear-gradient(135deg,#d9efff,#72baff);color:#062344;box-shadow:0 8px 24px rgba(33,150,243,.2)}
-@media(max-width:700px){.gallery{grid-template-columns:1fr}.photo,.photo img{min-height:230px}.photo img{max-height:330px}.actions{flex-direction:column}.btn{width:100%}}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(34,105,177,.19),transparent 35%),#080b10;color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 18px 44px}
+main{width:min(1120px,100%);margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;color:var(--muted);font-size:.9rem}
+.brand{font-weight:850;letter-spacing:.12em;color:#fff}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
+.copy{padding:14px 0}
+.eyebrow{color:var(--blue);font-size:.76rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(2.7rem,6vw,5.2rem);line-height:.98;letter-spacing:-.065em;margin-bottom:14px}
+h1 span{display:block;color:#a9b5c5;font-size:.53em;letter-spacing:-.035em;margin-top:10px}
+.lead{color:#c0c8d3;line-height:1.7;font-size:1.04rem;max-width:510px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:25px 0 24px}
+.spec{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.spec small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:5px}
+.spec strong{font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:11px}
+.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:12px;text-decoration:none;font-weight:850;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.whatsapp{background:#25d366;color:#062412;box-shadow:0 8px 26px rgba(37,211,102,.18)}
+.sms{background:#dceeff;color:#09243c;box-shadow:0 8px 26px rgba(100,174,255,.13)}
+.visual{min-width:0}
+.main-photo{height:clamp(290px,42vw,490px);overflow:hidden;border-radius:25px;border:1px solid rgba(255,255,255,.14);background:#141b24;box-shadow:0 28px 70px rgba(0,0,0,.42)}
+.main-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.thumb{height:135px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#141b24}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}
+.thumb:hover img{transform:scale(1.045)}
+.details{margin-top:34px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:rgba(17,23,32,.78)}
+.details h2{font-size:1.15rem;margin-bottom:10px}
+.details p{color:var(--muted);line-height:1.7}
+footer{text-align:center;color:#7f8b9b;font-size:.8rem;margin-top:22px}
+@media(max-width:780px){body{padding:18px 14px 34px}.topline{margin-bottom:20px}.hero{grid-template-columns:1fr;gap:24px}.copy{padding:0}.visual{order:-1}.main-photo{height:clamp(245px,68vw,390px)}.thumb{height:105px}h1{font-size:clamp(2.65rem,13vw,4rem)}.actions{display:grid;grid-template-columns:1fr 1fr}.btn{padding:12px 10px;font-size:.94rem}.details{margin-top:25px;padding:19px}}
+@media(max-width:390px){.actions{grid-template-columns:1fr}.spec{padding:12px}.spec strong{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
- <header>
-  <h1>Tu Ruta 🚙</h1>
-  <p>Nissan Rogue S blanca · Viajes desde Bayamo</p>
- </header>
- <section class="gallery" aria-label="Fotos del vehículo">
-  <figure class="photo">
-   <img src="https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png" alt="Nissan Rogue blanca, vista delantera tres cuartos" loading="eager">
-   <span>Vista de frente</span>
-  </figure>
-  <figure class="photo">
-   <img src="https://images.leasebusters.com/lbwsprodcontainer/SamplePhotos/000M/040k/046/S40046_10.jpg" alt="Nissan Rogue blanca, vista lateral completa" loading="lazy">
-   <span>Vista de lado</span>
-  </figure>
-  <figure class="photo">
-   <img src="https://www.midwesttoyotadealer.com/assets/stock/colormatched_02/transparent/1280/cc_2024nis11_02_1280/cc_2024nis112031236_02_1280_qak.png" alt="Nissan Rogue blanca, vista trasera" loading="lazy">
-   <span>Vista de atrás</span>
-  </figure>
+ <div class="topline"><div class="brand">TU RUTA</div><div class="pill">Bayamo · Cuba</div></div>
+ <section class="hero" aria-label="Vehículo y contacto">
+  <div class="copy">
+   <div class="eyebrow">Conoce nuestro vehículo</div>
+   <h1>Nissan Rogue S<span>Estilo, espacio y comodidad para tu viaje.</span></h1>
+   <p class="lead">Una SUV blanca con tracción AWD, preparada para acompañarte en tus recorridos. Escríbenos para consultar disponibilidad, destino y precio.</p>
+   <div class="specs" aria-label="Especificaciones del vehículo">
+    <div class="spec"><small>Marca</small><strong>Nissan</strong></div>
+    <div class="spec"><small>Modelo</small><strong>Rogue S</strong></div>
+    <div class="spec"><small>Carrocería</small><strong>SUV</strong></div>
+    <div class="spec"><small>Tracción</small><strong>AWD / 4x4</strong></div>
+    <div class="spec"><small>Color</small><strong>Blanco</strong></div>
+    <div class="spec"><small>Servicio</small><strong>Viajes privados</strong></div>
+   </div>
+   <nav class="actions" aria-label="Contactar">
+    <a class="btn whatsapp" href="https://wa.me/5358694855?text=Hola%2C%20quiero%20consultar%20un%20viaje%20con%20Tu%20Ruta" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn sms" href="sms:+5358694855?body=Hola%2C%20quiero%20consultar%20un%20viaje%20con%20Tu%20Ruta">✉️ Mensaje</a>
+   </nav>
+  </div>
+  <div class="visual">
+   <figure class="main-photo"><img src="https://dealerimages.dealereprocess.com/image/upload/v1706901987/1/nissan/2024_Rogue/AWD/S/S-everest-white-tricoat.png" alt="Nissan Rogue S blanca, vista principal" fetchpriority="high"></figure>
+   <div class="thumbs">
+    <figure class="thumb"><img src="https://images.leasebusters.com/lbwsprodcontainer/SamplePhotos/000M/040k/046/S40046_10.jpg" alt="Nissan Rogue, vista lateral" loading="lazy"></figure>
+    <figure class="thumb"><img src="https://www.midwesttoyotadealer.com/assets/stock/colormatched_02/transparent/1280/cc_2024nis11_02_1280/cc_2024nis112031236_02_1280_qak.png" alt="Nissan Rogue, vista trasera" loading="lazy"></figure>
+   </div>
+  </div>
  </section>
- <nav class="actions" aria-label="Contactar">
-  <a class="btn whatsapp" href="https://wa.me/5358694855?text=Hola%2C%20quiero%20consultar%20un%20viaje%20con%20Tu%20Ruta" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a class="btn sms" href="sms:+5358694855?body=Hola%2C%20quiero%20consultar%20un%20viaje%20con%20Tu%20Ruta">✉️ Mensaje</a>
- </nav>
+ <section class="details">
+  <h2>Consulta tu próximo viaje</h2>
+  <p>Para conocer la tarifa y coordinar el recorrido, contáctanos directamente. El precio se informa por mensaje según el destino y los detalles del viaje.</p>
+ </section>
+ <footer>Tu Ruta · Bayamo</footer>
 </main>
 </body>
 </html>
